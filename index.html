@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>作品集昇華實驗室 🧪🫧</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-pink: #f8d7da;
+            --soft-purple: #e2d5f3;
+            --soft-blue: #d1ecf1;
+            --accent-pink: #f0a3b8;
+            --text-color: #5a5a5a;
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Serif TC', serif;
+            color: var(--text-color);
+            background: linear-gradient(135deg, #fff5f6 0%, #f3efff 50%, #f0faff 100%);
+            line-height: 1.8;
+            overflow-x: hidden;
+            word-break: break-word;
+        }
+
+        h1, h2, h3, .en-font {
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+            font-weight: 700;
+        }
+
+        /* --- 背景浮水印動畫 --- */
+        .watermark-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .watermark {
+            position: absolute;
+            fill: #d1b4c4;
+            opacity: 0.08;
+        }
+
+        @keyframes float-up {
+            0% { transform: translateY(110vh) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.1; }
+            90% { opacity: 0.1; }
+            100% { transform: translateY(-20vh) translateX(20px) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(30px, 20px) rotate(5deg); }
+        }
+
+        /* --- Navbar --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-pink);
+            font-weight: bold;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 160px 5% 100px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-kv-container {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-img {
+            width: 70%;
+            max-width: 600px;
+            height: auto;
+            filter: drop-shadow(0 15px 30px rgba(0,0,0,0.08));
+            animation: main-float 6s ease-in-out infinite;
+        }
+
+        @keyframes main-float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+
+        .hero-glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            padding: 25px 40px;
+            border-radius: 30px;
+            box-shadow: 0 8px 32px rgba(240, 163, 184, 0.15);
+            margin-top: -50px;
+            z-index: 10;
+            max-width: 500px;
+        }
+
+        .hero-glass-card h1 {
+            font-size: 2.2rem;
+            color: #d88fa1;
+            margin-bottom: 10px;
+        }
+
+        /* --- Buttons --- */
+        .cta-btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: linear-gradient(135deg, #f0a3b8 0%, #e2d5f3 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(240, 163, 184, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(240, 163, 184, 0.5);
+            letter-spacing: 1px;
+        }
+
+        /* --- Sections Common --- */
+        section {
+            padding: 100px 10%;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '🫧';
+            display: block;
+            font-size: 1.2rem;
+            margin-top: 5px;
+        }
+
+        /* --- Bubble Cards (適合誰) --- */
+        .bubble-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .bubble-card {
+            background: var(--glass-bg);
+            border: 2px solid white;
+            padding: 40px 30px;
+            border-radius: 50% 50% 60% 40% / 40% 50% 50% 60%; /* 有機泡泡形狀 */
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+            animation: bubble-float 4s ease-in-out infinite;
+        }
+
+        .bubble-card:nth-child(2) { animation-delay: 1s; border-radius: 45% 55% 50% 50%; }
+        .bubble-card:nth-child(3) { animation-delay: 2s; border-radius: 60% 40% 55% 45%; }
+
+        @keyframes bubble-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating-q {
+            position: absolute;
+            font-family: serif;
+            color: var(--accent-pink);
+            opacity: 0.15;
+            font-size: 2rem;
+            animation: drift 5s infinite alternate;
+        }
+
+        /* --- Info Cards --- */
+        .info-container {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+        }
+
+        .list-item {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .list-item span {
+            margin-right: 15px;
+        }
+
+        /* --- FAQ Accordion --- */
+        .faq-item {
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            padding: 20px;
+            background: none;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            font-family: inherit;
+        }
+
+        .faq-answer {
+            padding: 0 20px 20px;
+            display: none;
+            color: #777;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--soft-purple);
+            padding: 60px 10%;
+            text-align: center;
+            border-radius: 50% 50% 0 0 / 10% 10% 0 0;
+        }
+
+        /* --- SVG Divider --- */
+        .spacer {
+            aspect-ratio: 960/100;
+            width: 100%;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+        }
+        .layer-wave {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z' fill='%23ffffff' opacity='0.5'%3E%3C/path%3E%3C/svg%3E");
+        }
+
+        /* --- RWD --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* 手機端簡化 */
+            .hero { padding-top: 120px; }
+            .hero-img { width: 90%; }
+            .hero-glass-card { padding: 20px; width: 95%; }
+            .hero-glass-card h1 { font-size: 1.6rem; }
+            section { padding: 60px 8%; }
+            .bubble-card { border-radius: 30px; padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="watermark-container" id="watermarks"></div>
+
+    <nav>
+        <div style="font-weight: bold; color: var(--accent-pink);">Lab 🧪</div>
+        <ul class="nav-links">
+            <li><a href="#hero" class="active">實驗室入口</a></li>
+            <li><a href="#concept">理念</a></li>
+            <li><a href="#about">關於大魚</a></li>
+            <li><a href="#course">課程資訊</a></li>
+            <li><a href="#faq">FAQ</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="hero">
+        <div class="hero-kv-container">
+            <img src="kv.png" alt="作品集昇華實驗室" class="hero-img">
+            <div class="hero-glass-card">
+                <h1>作品集昇華實驗室 🧪🫧</h1>
+                <p>一起開搞你的第一份作品集吧！</p>
+                <p style="font-size: 0.9rem; opacity: 0.8;">把履歷裡的條列，昇華成「看得懂、讀得下去」的經驗 ✨</p>
+                <a href="https://forms.gle/knYE1XZRMV4iqNQL9" class="cta-btn">👉 立即進入實驗室</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="spacer layer-wave"></div>
+
+    <section id="concept" style="background: white;">
+        <h2 class="section-title">實驗室理念</h2>
+        <div style="max-width: 700px; margin: 0 auto; text-align: center;">
+            <p>我們平常說的「昇華」，<br>是不是會想到小學自然課本裡那個——<br>固態直接變成氣態的神奇過程？</p>
+            <p>作品集其實也是一樣的概念ㄛ！<br>你做過的社團、校園大使、實習、專案，原本可能只是履歷上的一條一條。</p>
+            <p style="background: var(--soft-blue); padding: 15px; border-radius: 15px; margin: 20px 0;">
+                ✨ 它們可以昇華成一份「看得懂、記得住、會被翻回來問」的經驗。<br>
+                這裡，就是你的作品集實驗室ㄛ！🫧
+            </p>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">關於我</h2>
+        <div class="info-container">
+            <p>哈囉大家！我是大魚（IG：<a href="https://www.instagram.com/studiii_yuuu" style="color:var(--accent-pink)">@studiii_yuuu</a>）👋</p>
+            <p>去年這個時候，我對履歷與作品集幾乎是零概念；在 2025 上半年整理後，獲得 5 場面試、3 個實習 offer。</p>
+            <p>目前累積 2 份校園大使經歷，也有 2 個實習正在進行中。我在大學裡面累積 2 個大型活動籌備幹部，2 場商業競賽分別拿到了佳作跟全國第三的成績。</p>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">關於這次的實驗室</h2>
+        <div style="max-width: 700px; margin: 0 auto;">
+            <p>去年這個時候，我完全不知道作品集跟履歷要幹嘛，甚至覺得，這是設計系才要用的，行銷跟這個關聯也太低。一年後居然狠狠打臉我自己。</p>
+            <p>在 2025 上半年的途中，我花了將近 4 個月的時間，磨出我的第一份作品集。問了不少人，走了不少彎路，吃了很多苦嗚嗚。但在面試過程當中，卻因為足夠紮實，順利讓 HR 記住，也能更有邏輯闡述！</p>
+            <center><a href="https://forms.gle/knYE1XZRMV4iqNQL9" class="cta-btn">👉 立即進入實驗室</a></center>
+        </div>
+    </section>
+
+    <section id="target">
+        <h2 class="section-title">誰適合來實驗？</h2>
+        <div class="bubble-grid">
+            <div class="bubble-card">
+                <span class="floating-q" style="top:10%; left:10%;">?</span>
+                🫧 大學階段，我該怎麼累積經歷，讓作品集慢慢長出來？
+            </div>
+            <div class="bubble-card">
+                <span class="floating-q" style="bottom:10%; right:10%;">?</span>
+                🫧 到底要放哪些內容，又該怎麼寫，才會讓人願意看下去？
+            </div>
+            <div class="bubble-card">
+                <span class="floating-q" style="top:50%; left:5%;">?</span>
+                🫧 已經做了很多事，卻不知道怎麼篩選、怎麼再往前一步？
+            </div>
+        </div>
+    </section>
+
+    <section style="background: var(--soft-blue); border-radius: 100px 100px 0 0;">
+        <h2 class="section-title">你會學到什麼</h2>
+        <div class="info-container">
+            <div class="list-item"><span>✨</span> 作品集該／不該放入哪些元素</div>
+            <div class="list-item"><span>✨</span> 大學階段如何累積作品集，豐富自己的人設</div>
+            <div class="list-item"><span>✨</span> 如何運用 AI 修改你的專屬作品集</div>
+        </div>
+    </section>
+
+    <section id="course">
+        <h2 class="section-title">課程資訊</h2>
+        <div class="info-container" style="border: 2px dashed var(--accent-pink);">
+            <p>📍 形式｜線上 Google Meet</p>
+            <p>⏱️ 時長｜60 分鐘（含 Q&A）</p>
+            <p>👥 名額｜限額 20 人</p>
+            <p>💰 費用｜400 元</p>
+            <p>📅 時間｜2026／2／13（五）15:00–16:00</p>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">實驗室補給包 🧫</h2>
+        <div class="bubble-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="bubble-card" style="border-radius: 20px; animation: none; background: white;">
+                <h3 style="color: var(--accent-pink);">🌟 Canva 模板</h3>
+                <p>直接建立副本開始製作，省去在模板海洋裡選擇困難的時間！</p>
+            </div>
+            <div class="bubble-card" style="border-radius: 20px; animation: none; background: white;">
+                <h3 style="color: var(--accent-pink);">🌟 作品集回饋</h3>
+                <p>3／10 前完成初稿，可寄連結或 IG 私訊我獲得回饋 2 次！</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq">
+        <h2 class="section-title">FAQ</h2>
+        <div class="info-container">
+            <div class="faq-item">
+                <button class="faq-question">適合哪些人報名？ <span>+</span></button>
+                <div class="faq-answer">如果你是大學生、正在準備實習，或對作品集感到焦慮、卡關的人，都非常適合來實驗室坐下來一起做 🧪</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">如果我完全沒有作品集，也可以參加嗎？ <span>+</span></button>
+                <div class="faq-answer">可以！這堂課就是設計給「還沒有作品集」的人，我們會從材料盤點開始，一步一步來。</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">臨時有事不能參加怎麼辦？ <span>+</span></button>
+                <div class="faq-answer">若因臨時狀況無法線上參與，請務必提前一天告知，我會協助全額退款～</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">上完課後我只有做一點，也可以給你看嗎？ <span>+</span></button>
+                <div class="faq-answer">可以的！只要在 3／10 前，不論是初稿、半成品，都可以私訊我，我會給你方向回饋 🤍</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h2 style="margin-bottom: 20px;">準備好要昇華了嗎？</h2>
+        <a href="https://forms.gle/knYE1XZRMV4iqNQL9" class="cta-btn">👉 立即進入實驗室</a>
+        <p style="margin-top: 30px; font-size: 0.9rem;">
+            聯絡方式：<a href="https://www.instagram.com/studiii_yuuu" target="_blank" style="color: inherit;">IG 私訊小盒子 (@studiii_yuuu)</a>
+        </p>
+        <p style="font-size: 0.8rem; margin-top: 20px; opacity: 0.7;">
+            ＊本活動為一人作業、名額有限，請在報名前確認時間與狀態。
+        </p>
+    </footer>
+
+    <script>
+        // 1. 生成隨機浮水印
+        const container = document.getElementById('watermarks');
+        const icons = [
+            // Beaker
+            '<svg viewBox="0 0 24 24"><path d="M18,2V4H17L15,10V18A2,2 0 0,1 13,20H11A2,2 0 0,1 9,18V10L7,4H6V2H18M11,18H13V15H11V18M10.3,10H13.7L14.7,7H9.3L10.3,10Z"/></svg>',
+            // Flask
+            '<svg viewBox="0 0 24 24"><path d="M6,19L9,12V4H8V2H16V4H15V12L18,19C18.45,20.05 17.7,21.25 16.55,21.25H7.45C6.3,21.25 5.55,20.05 6,19M9.1,19H14.9L12.85,14.25H11.15L9.1,19Z"/></svg>',
+            // Chart
+            '<svg viewBox="0 0 24 24"><path d="M16,11.78L20.24,4.45L21.97,5.45L16.74,14.5L10.23,10.75L5.46,19H22V21H2V3H4V17.54L9.5,8L16,11.78Z"/></svg>',
+            // Slides
+            '<svg viewBox="0 0 24 24"><path d="M19,3H5C3.89,3 3,3.9 3,5V19C3,20.1 3.89,21 5,21H19C20.11,21 21,20.1 21,19V5C21,3.9 20.11,3 19,3M19,19H5V5H19V19M17,11H7V9H17V11M17,15H7V13H17V15Z"/></svg>'
+        ];
+
+        for (let i = 0; i < 20; i++) {
+            const div = document.createElement('div');
+            div.className = 'watermark';
+            div.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            
+            const size = Math.random() * 40 + 30;
+            div.style.width = size + 'px';
+            div.style.left = Math.random() * 100 + 'vw';
+            div.style.animation = `float-up ${Math.random() * 15 + 15}s linear infinite`;
+            div.style.animationDelay = `-${Math.random() * 20}s`;
+            div.style.opacity = (Math.random() * 0.06 + 0.06).toString();
+            
+            container.appendChild(div);
+        }
+
+        // 2. FAQ Accordion 互動
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const answer = button.nextElementSibling;
+                const isVisible = answer.style.display === 'block';
+                
+                document.querySelectorAll('.faq-answer').forEach(a => a.style.display = 'none');
+                answer.style.display = isVisible ? 'none' : 'block';
+            });
+        });
+
+        // 3. 滾動高亮導覽列
+        window.addEventListener('scroll', () => {
+            let current = "";
+            const sections = document.querySelectorAll("section");
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            document.querySelectorAll(".nav-links a").forEach((a) => {
+                a.classList.remove("active");
+                if (a.getAttribute("href").includes(current)) {
+                    a.classList.add("active");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
